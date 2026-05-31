@@ -1,0 +1,88 @@
+# ------------------------------------
+# Cloud Platform CI/CD Pipeline
+# GitHub Actions Workflow
+# ------------------------------------
+
+name: Cloud Platform CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  terraform:
+    name: Terraform Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout repo
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Setup Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Terraform Init
+      - name: Terraform Init
+        run: terraform init
+
+      # Terraform Format Check
+      - name: Terraform Format Check
+        run: terraform fmt -check
+
+      # Terraform Validate
+      - name: Terraform Validate
+        run: terraform validate
+
+      # Terraform Plan
+      - name: Terraform Plan
+        run: terraform plan
+
+  security_checks:
+    name: Security & Python Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Install dependencies
+      - name: Install Dependencies
+        run: |
+          pip install boto3 pyjwt
+
+      # Run Python syntax check
+      - name: Python Syntax Check
+        run: python -m py_compile application/*.py scripts/*.py
+
+  simulate_pipeline:
+    name: Simulate End-to-End Pipeline
+    runs-on: ubuntu-latest
+    needs: terraform
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          pip install boto3 pyjwt
+
+      # Run simulation script (safe dry-run style)
+      - name: Run User Simulation
+        run: python scripts/simulate_user.py
+

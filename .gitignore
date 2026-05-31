@@ -1,0 +1,81 @@
+# ------------------------------------
+# Cloud Platform - Git Ignore Rules
+# ------------------------------------
+
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc
+*.pyc.*
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# -----------------------------
+# Terraform
+# -----------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform plan files
+tfplan
+*.tfplan
+
+# -----------------------------
+# Environment variables
+# -----------------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------------
+# AWS credentials (NEVER COMMIT)
+# -----------------------------
+.aws/
+credentials
+config
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+logs/
+
+# -----------------------------
+# OS / Editor files
+# -----------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# -----------------------------
+# Docker (optional)
+# -----------------------------
+*.tar
+*.img
+
+# -----------------------------
+# Node (if added later)
+# -----------------------------
+node_modules/
+
+# -----------------------------
+# Secrets & keys
+# -----------------------------
+*.pem
+*.key
+*.crt
+
