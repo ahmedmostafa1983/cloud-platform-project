@@ -156,5 +156,5 @@ This project reflects real-world cloud engineering capabilities:
 
 ## Author
 
-Cloud & DevOps Engineering portfolio project designed to demonstrate enterprise-level AWS, Platform Engineering, and Security architecture skills.
+Ahmed Hassan
 
